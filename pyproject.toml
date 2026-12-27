@@ -15,13 +15,6 @@ Documentation = "https://novopl.github.io/mappr"
 Issues = "https://novopl.github.io/mappr/issues"
 
 
-[project.scripts]
-fae = 'fae.cli:cli'
-
-
-
-
-
 [dependency-groups]
 dev = [
     "Sphinx>=7.1.2",
@@ -67,14 +60,6 @@ package = true
 
 [tool.pytest.ini_options]
 addopts = "--durations=3"
-# addopts = """
-#     --durations=3
-#     --cov-report=term:skip-covered
-#     --cov=src/fae
-#     --cov-report=html:.build/coverage
-#     --doctest-modules
-#     --doctest-report=ndiff
-# """
 pythonpath = ['src']
 testpaths = ['tests', 'src', 'dosc/src']
 doctest_optionflags = "NORMALIZE_WHITESPACE IGNORE_EXCEPTION_DETAIL ELLIPSIS"
@@ -84,13 +69,6 @@ asyncio_default_fixture_loop_scope = 'function'
 [tool.coverage.run]
 branch = true
 source = ['src']
-omit = [
-    '*/fae/asgi.py',
-    '*/fae/modules/example/**',
-    '*/fae/modules/foodcat/**',
-    '*/fae/cli/main.py',
-    '*/fae/cli/__init__.py',
-]
 
 [tool.coverage.report]
 exclude_lines = ['nocov']
